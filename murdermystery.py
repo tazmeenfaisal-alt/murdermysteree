@@ -153,6 +153,9 @@ alan = Suspect("Alan Smith", "John Smith and Linda Thrombey's son. Older than Jo
 
 # ------------------------------------- mainline program 
 
+
+print("Linda")
+
 print("""
       
 
