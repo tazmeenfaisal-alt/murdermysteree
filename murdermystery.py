@@ -24,7 +24,7 @@ LOCATIONS = {
     
     "Carriage 4": {
         "name": "Carriage 4 - Passenger Carriage",
-        "description": "The carriage is a long hallway with two rooms on either side, male and female bathrooms. You can enter both.",
+        "description": "The carriage is where all the suspects are. Each suspect is gathered around individual tables in the carriage. They eye you suspiciously.",
         "exits": {"forward": "Carriage 3 - Dining Hall"},
         "items": ["map"],
     }
@@ -84,7 +84,6 @@ class Glass(Items):
         self.contents = "There are remains of red wine in the glass. Would you like to test the contents?"
     
 
-
 #characters sub classes (suspects)
 class Suspect(Characters):
     def __init__(self, name, description, role):
@@ -97,20 +96,43 @@ class Suspect(Characters):
         self.flattery = 100
         self.patience = 100
         self.respect = 100
-        #self.defense = 100 -self.flattery -self.patience -self.respect
-        
+        self.defense = 100
+
+
+        def interrogate(self, method):
+            if method == "flattery":
+                effect = self.flattery
+                print(f"You use flattery on {self.character}.")
+
+            elif method == "aggressiveness":
+                effect = self.patience
+                print(f"You use aggressiveness on {self.character}.")
+
+            elif method == "professionalism":
+                effect = self.respect
+                print(f"You use professionalism while interrogating {self.character}.")
+
+            else:
+                print("Try again with a valid interrogation method.")
+                return
+            
+            self.defense -= effect
+            print(f"{self.character}'s drops by {effect}.")
+            print(f"Defense level: {self.effect}")
+
+    
 class John(Suspect):
     def __init__(self, name):
         super().__init__(name)
         self.is_alive = False
+
 
 class Scarlett(Suspect):
      def __init__(self, name):
         super().__init__(name)
         self.flattery = 30
         self.patience = 5
-        self.respect = 10
-        
+        self.respect = 10  
 
 class Guy(Suspect):
     def __init__(self, name):
@@ -122,25 +144,23 @@ class Guy(Suspect):
 class Linda(Suspect):
     def __init__(self, name):
         super().__init__(name)
-        self.flattery = 100
-        self.patience = 100
-        self.respect = 100
+        self.flattery = 20
+        self.patience = 10
+        self.respect = 15
 
-        
 class Barthomolew(Suspect):
     def __init__(self, name):
         super().__init__(name)
-        self.flattery = 100
-        self.patience = 100
-        self.respect = 100
-
+        self.flattery = 0
+        self.patience = 40
+        self.respect = 10
 
 class Alan(Suspect):
     def __init__(self, name):
         super().__init__(name)
-        self.flattery = 100
-        self.patience = 100
-        self.respect = 100
+        self.flattery = 10
+        self.patience = 5
+        self.respect = 30
    
 
 
@@ -152,9 +172,6 @@ barthomolew = Suspect("Barthomolew Smith", "John Smith's younger brother. He was
 alan = Suspect("Alan Smith", "John Smith and Linda Thrombey's son. Older than John Smith's new wife. Ran away from home when he was 15 but came back for the will.", "The Prodigal Son")
 
 # ------------------------------------- mainline program 
-
-
-print("Linda")
 
 print("""
       
@@ -212,39 +229,41 @@ Would you like information on them?
             print("Who would you like information on?")
             suspect = input("> ").lower()
 
-            
-            if "scarlett" in suspect:
-                print(scarlett.character)
-                print(scarlett.role)
-                print(scarlett.description)
+            while suspect != 'back':
+                if "scarlett" in suspect:
+                    print(scarlett.character)
+                    print(scarlett.role)
+                    print(scarlett.description)
 
-            elif "mike" in suspect:
-                print(mike.character)
-                print(mike.role)
-                print(mike.description)
+                elif "mike" in suspect:
+                    print(mike.character)
+                    print(mike.role)
+                    print(mike.description)
 
-            elif "linda" in suspect:
-                print(linda.character)
-                print(linda.role)
-                print(linda.description)
+                elif "linda" in suspect:
+                    print(linda.character)
+                    print(linda.role)
+                    print(linda.description)
 
-            elif "barthomolew" in suspect:
-                print(barthomolew.character)
-                print(barthomolew.role)
-                print(barthomolew.description)
+                elif "barthomolew" in suspect:
+                    print(barthomolew.character)
+                    print(barthomolew.role)
+                    print(barthomolew.description)
 
-            elif "alan" in suspect:
-                print(alan.character)
-                print(alan.role)
-                print(alan.description)
+                elif "alan" in suspect:
+                    print(alan.character)
+                    print(alan.role)
+                    print(alan.description)
 
-            elif "bartholomew" in suspect:
-                print("You spelt it wrong. It's spelt Barthomolew (BART-THO-MO-LOO) and he hates it. His dad was drunk when signing his birth certificate. Honestly it's a miracle he even got that close.")
+                elif "bartholomew" in suspect:
+                    print("You spelt it wrong. It's spelt Barthomolew (BART-THO-MO-LOO) and he hates it. His dad was drunk when signing his birth certificate. Honestly it's a miracle he even got that close.")
 
-            else:
-                print("Try again with the character's name this time. Or you can go back to the game by saying 'back'. ")
+                else:
+                    print("Try again with the character's name this time. Or you can go back to the game by saying 'back'. ")
 
-            
+                suspect = input(''' 
+Who would you like information on? (or 'back' to exit) 
+> ''')
 
         elif 'no' in action:
             print("You start in the front carriage of the train.")
@@ -260,7 +279,6 @@ Would you like information on them?
         print("Try again. It's a yes or no question.")
         
         
-
     current_location = LOCATIONS["Carriage 1"]
     print(LOCATIONS["Carriage 1"]["name"])
     print(LOCATIONS["Carriage 1"]["description"])
@@ -315,7 +333,7 @@ Would you like information on them?
                 print(LOCATIONS["Carriage 4"]["description"])
 
             elif "search" in nextAction:
-                print("You search the Dining Hall.")
+                print("You search the Dining Hall. You find an empty wine glass with mysterious residue on its rim, and a polished kitchen knife.")
                     
             elif "forward" in nextAction:
                 current_location = LOCATIONS["Carriage 2"]
@@ -332,6 +350,42 @@ Would you like information on them?
             if "back" in nextAction:
                 print("You have reached the back carriage. You cannot go past it.")
 
+            elif "interrogate" in nextAction:
+                print("Who would you like to interrogate?")
+                suspectName = input("> ").lower()
+
+                suspects = {
+                    "scarlett": scarlett,
+                    "barthomolew": barthomolew,
+                    "alan": alan,
+                    "mike": mike,
+                    "linda": linda
+                }
+
+                if suspectName in suspects:
+                    suspect = suspects[suspectName]
+
+                    print("How would you like to interrogate the suspect?")
+                    action = input("> ").lower()
+
+                    while suspect != 'back':
+
+                        if action in ["f", "flattery"]:
+                            suspect.interrogate("flattery")
+
+                        elif action in ["a", "aggressive"]:
+                            suspect.interrogate("aggressive")
+
+                        elif action in ["p", "professional"]:
+                            suspect.interrogate("professional")
+
+                        else:
+                            print("Invalid interrogation method.")
+
+                    else:
+                        print("That suspect doesn't exist.")
+
+                
             elif "search" in nextAction:
                 print("You search the Passenger Carriage.")
                     
@@ -343,9 +397,6 @@ Would you like information on them?
             else:
                 print("You cannot do that. Try 'forward', 'back' or 'search'. ")
 
-
-
-        
 
 else:
     print("Invalid input. You're either scared or stupid. ")
